@@ -11,8 +11,6 @@ A [DeepSeek Harness](https://github.com/deepseek-ai/dsh) (dsh) Cordis bundle tha
 - **Sidebar entry** — after install a 米游社 icon appears in the dsh sidebar; the panel needs the dsh
   session (plain `node`/`curl` gets 401).
 - **Pick your games** — enable only the games you play; every bound role (across regions) is signed.
-- **米游币 community check-in** — on by default: after the games, the 原神 and 大别野 forums are signed
-  (+30 米游币/day). Sign-in only — the plugin never comments, likes, shares or posts.
 - **Daily schedule** — default 00:30 Asia/Shanghai plus a random 0–10 min jitter; a startup catch-up
   covers a machine that was off at the scheduled time (sign-in is idempotent: `-5003` means already signed).
 - **Credential health** — bind time is tracked; `mys_checkin_status` warns once the credential is
@@ -88,8 +86,6 @@ the profile's `cordis.patch.yml`:
 
 - Mainland China servers only; HoYoLAB (global) uses different endpoints and salts.
 - After a miHoYo client update, `BBS_VERSION` / `WEB_SALT` may need bumping (symptom: `-500001`).
-- 米游币 check-in needs a `stoken` (from QR binding). An account bound only with `cookie_token` /
-  `ltoken` (manual paste) can sign games but the 米游币 step is skipped with an explanatory note.
 - No automated login: both password and SMS login are gated by miHoYo's aigis challenge; only QR
   binding and manual cookie paste are supported, and no password is ever stored.
 - The panel route requires the dsh session; open it from the sidebar (a bare `fetch` returns 401).

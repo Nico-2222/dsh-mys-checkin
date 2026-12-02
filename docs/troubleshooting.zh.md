@@ -64,5 +64,6 @@ GET https://passport-api.mihoyo.com/account/auth/api/getCookieAccountInfoBySToke
 
 1. `GET /event/luna/info?act_id=…&region=cn_gf01&uid=…` —— 带 `x-rpc-signgame: hk4e`，看是 `-100` 还是 `0`；
 2. `GET /binding/api/getUserGameRolesByCookie?game_biz=hk4e_cn` —— 区分「cookie 有效」与「token 失效」；
-3. `GET /account/auth/api/getCookieAccountInfoBySToken?stoken=…&uid=<数字>` —— 用 **数字 uid**，带 `mid` 会得到误导性的 `-464`；
-4. `POST /apihub/app/api/signIn`（`bbs-api.miyoushe.com`）—— 只有 `stoken` 有效时才会 `retcode 0`。
+3. `GET /account/auth/api/getCookieAccountInfoBySToken?stoken=…&uid=<数字>` —— 用 **数字 uid**，带 `mid` 会得到误导性的 `-464`。
+
+> 0.3.0 起插件不再做米游币（社区）签到：米游社对第三方客户端的社区接口一律风控（`-100` / `1034`），此前的 `POST /apihub/app/api/signIn` 相关代码已删除。
